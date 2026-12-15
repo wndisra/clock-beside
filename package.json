@@ -1,0 +1,25 @@
+{
+  "name": "timehere",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Highlight a time. See it on your clock.",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt -b chrome --mv3",
+    "dev:firefox": "wxt -b firefox --mv3",
+    "build": "wxt build -b chrome --mv3 && wxt build -b firefox --mv3",
+    "build:chrome": "wxt build -b chrome --mv3",
+    "build:firefox": "wxt build -b firefox --mv3",
+    "demo": "vite --config demo/vite.config.ts",
+    "test": "vitest run",
+    "compile": "tsc --noEmit",
+    "postinstall": "wxt prepare"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^8.1.5",
+    "vitest": "^5.1.2",
+    "web-ext": "^10.5.0",
+    "wxt": "^0.21.3"
+  }
+}

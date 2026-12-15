@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TimeHere</title>
+    <meta name="manifest.open_in_tab" content="true" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>TimeHere</h1>
+        <p>Highlighted times show up on this clock.</p>
+      </header>
+
+      <section>
+        <h2>Where highlights land</h2>
+        <fieldset>
+          <legend class="sr">Target zone</legend>
+          <label class="choice">
+            <input type="radio" name="target" value="computer" />
+            <span>
+              <span class="label">This computer</span>
+              <span class="detail" id="computer-zone"></span>
+            </span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="target" value="pinned" />
+            <span class="label">A pinned zone</span>
+          </label>
+        </fieldset>
+        <div id="pin-field" hidden></div>
+        <p class="help">A pin stays put when the laptop zone changes.</p>
+      </section>
+
+      <section>
+        <h2>Times with no zone</h2>
+        <fieldset>
+          <legend class="sr">Zoneless times</legend>
+          <label class="choice">
+            <input type="radio" name="zoneless" value="ignore" />
+            <span class="label">Leave them alone</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="zoneless" value="assume" />
+            <span class="label">Treat them as</span>
+          </label>
+        </fieldset>
+        <div id="assume-field" hidden></div>
+        <p class="help" id="zoneless-help">A time like 3:00 PM with no EST or UTC is not converted.</p>
+      </section>
+
+      <section>
+        <h2>Clock</h2>
+        <div class="segment" role="group" aria-label="Clock">
+          <button type="button" data-clock="locale" aria-pressed="true">Match this computer</button>
+          <button type="button" data-clock="h12" aria-pressed="false">12-hour</button>
+          <button type="button" data-clock="h24" aria-pressed="false">24-hour</button>
+        </div>
+        <p class="sample" id="sample"></p>
+      </section>
+
+      <p class="sr" id="status" role="status"></p>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

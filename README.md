@@ -1,0 +1,33 @@
+# TimeHere
+
+Highlight a time. See it on your clock.
+
+TimeHere is a browser extension for people comparing times across zones. Select a datetime on a page, such as `Dec 14, 2026, 3:00 PM EST` or `2026-12-14T08:00:00Z`, and a small card shows that moment in your computer’s timezone. Copy the line if you want everyone in the thread to agree on the same instant.
+
+A time with no zone, such as `3:00 PM`, stays quiet unless you opt in and name the zone it should be read as. `EST` stays UTC−5 even in July. `CST` is labeled as US Central, `IST` as India, and `BST` as Britain.
+
+## Try the card
+
+```bash
+npm install
+npm run demo
+```
+
+Open [http://127.0.0.1:4731/preview.html](http://127.0.0.1:4731/preview.html) and select a time. That page runs the same card without installing the extension.
+
+## Install the extension
+
+```bash
+npm run build
+```
+
+- Chrome, Edge, Brave, or Opera: load `output/chrome-mv3` as an unpacked extension.
+- Firefox: load `output/firefox-mv3` as a temporary add-on.
+
+The toolbar icon shows the clock in use. Options can pin a different zone, assume a zone for times that don’t name one, and switch the clock between 12-hour, 24-hour, and the computer’s own preference.
+
+`demo/index.html` is the same thread without the preview script, so the installed extension can run on it.
+
+## Limits
+
+The card reads text the page exposes through the selection. Google Docs, Figma, and other canvas apps do not, so selecting a time there does nothing. The builds here are desktop Chrome (and other Chromium browsers) and Firefox. A Safari build can be produced from this project with WXT, then wrapped in Xcode on a Mac. Phone browsers are not a target.
