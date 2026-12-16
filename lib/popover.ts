@@ -25,7 +25,7 @@ const STYLE = `
   --shift: 4px;
   box-sizing: border-box;
   min-width: 220px;
-  max-width: 260px;
+  max-width: 320px;
   padding: 12px 14px;
   border: 1px solid var(--border);
   border-radius: 10px;
