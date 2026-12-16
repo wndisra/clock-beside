@@ -49,4 +49,44 @@ describe('toCard', () => {
     const model = card('Dec 14, 2026, 3:00 PM EST', 'Asia/Jakarta', 'h24');
     expect(model.time).toBe('03:00');
   });
+
+  it('converts a yearless afternoon range into the next Jakarta morning', () => {
+    const model = card('Dec 1, 02:00-02:45p.m. EST', 'Asia/Jakarta');
+    expect(model.time).toBe('2:00 – 2:45 AM');
+    expect(model.date).toBe('Wed, Dec 2, 2026');
+    expect(model.zoneLine).toBe('Jakarta · WIB · UTC+7');
+    expect(model.sourceLine).toBe('from 2:00 – 2:45 PM EST. Year taken as 2026');
+    expect(model.copyText).toBe('Wed, Dec 2, 2026, 2:00 – 2:45 AM Jakarta time (WIB, UTC+7)');
+  });
+
+  it('keeps a range on one target day and names both dates when it crosses midnight', () => {
+    const sameDay = card('Dec 14, 2026, 3:00-3:45 PM EST', 'Asia/Jakarta');
+    expect(sameDay.time).toBe('3:00 – 3:45 AM');
+    expect(sameDay.date).toBe('Tue, Dec 15, 2026');
+    expect(sameDay.sourceLine).toBe('from 3:00 – 3:45 PM EST');
+    expect(sameDay.copyText).toBe('Tue, Dec 15, 2026, 3:00 – 3:45 AM Jakarta time (WIB, UTC+7)');
+
+    const overnight = card('Dec 14, 2026, 11:30 AM-12:15 PM EST', 'Asia/Jakarta');
+    expect(overnight.time).toBe('11:30 PM – 12:15 AM');
+    expect(overnight.date).toBe('Mon, Dec 14 – Tue, Dec 15, 2026');
+    expect(overnight.sourceLine).toBe('from 11:30 AM – 12:15 PM EST');
+    expect(overnight.copyText).toBe(
+      'Mon, Dec 14, 2026, 11:30 PM – Tue, Dec 15, 2026, 12:15 AM Jakarta time (WIB, UTC+7)',
+    );
+
+    const newYear = card('Dec 31, 2026, 11:30 AM-12:30 PM EST', 'Asia/Jakarta');
+    expect(newYear.date).toBe('Thu, Dec 31, 2026 – Fri, Jan 1, 2027');
+  });
+
+  it('formats a range on a 24-hour clock, on this clock, and with an ambiguous abbreviation', () => {
+    const hours = card('Dec 1, 02:00-02:45p.m. EST', 'Asia/Jakarta', 'h24');
+    expect(hours.time).toBe('02:00 – 02:45');
+    const here = card('Dec 14, 2026, 3:00-3:45 PM EST', 'America/New_York');
+    expect(here.time).toBe('3:00 – 3:45 PM');
+    expect(here.date).toBe('Mon, Dec 14, 2026');
+    expect(here.sourceLine).toBe('Already on this clock');
+    expect(here.zoneLine).toBe('New York · EST · UTC−5');
+    const cst = card('Dec 14, 2026, 3:00-3:45 PM CST', 'Asia/Jakarta');
+    expect(cst.sourceLine).toBe('from 3:00 – 3:45 PM CST (read as US Central, UTC−6)');
+  });
 });
