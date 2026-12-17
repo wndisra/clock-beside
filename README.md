@@ -2,8 +2,6 @@
 
 Highlight a time. See it on your clock.
 
-https://github.com/wndisra/time-here/blob/main/docs/demo.mp4
-
 TimeHere is a browser extension for people comparing times across zones. Select a datetime on a page, such as `Dec 14, 2026, 3:00 PM EST` or `2026-12-14T08:00:00Z`, and a small card shows that moment in your computer’s timezone. A span such as `Dec 1, 02:00-02:45p.m. EST` converts both ends, and a month-day with no year uses the current year in the source zone. Copy the line if you want everyone in the thread to agree on the same instant.
 
 A time with no zone, such as `3:00 PM`, stays quiet unless you opt in and name the zone it should be read as. `EST` stays UTC−5 even in July. `CST` is labeled as US Central, `IST` as India, and `BST` as Britain.
