@@ -1,6 +1,6 @@
 # TimeHere
 
-Highlight a time. See it on your clock.
+![TimeHere: highlight a time and see it on your clock](docs/timehere-hero.jpg)
 
 TimeHere is a browser extension for people comparing times across zones. Select a datetime on a page, such as `Dec 14, 2026, 3:00 PM EST` or `2026-12-14T08:00:00Z`, and a small card shows that moment in your computer’s timezone. A span such as `Dec 1, 02:00-02:45p.m. EST` converts both ends, and a month-day with no year uses the current year in the source zone. Copy the line if you want everyone in the thread to agree on the same instant.
 
