@@ -28,6 +28,10 @@ The toolbar icon shows the clock in use. Options can pin a different zone, assum
 
 `demo/index.html` is the same thread without the preview script, so the installed extension can run on it.
 
+## Support
+
+TimeHere is free. If it helps you, you can support the work on [SociaBuzz](https://sociabuzz.com/wndisra/support) or [GitHub Sponsors](https://github.com/sponsors/wndisra).
+
 ## Limits
 
 The card reads text the page exposes through the selection. Google Docs, Figma, and other canvas apps do not, so selecting a time there does nothing. The builds here are desktop Chrome (and other Chromium browsers) and Firefox. A Safari build can be produced from this project with WXT, then wrapped in Xcode on a Mac. Phone browsers are not a target.

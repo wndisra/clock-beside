@@ -66,6 +66,15 @@ fieldset {
   color: var(--muted);
 }
 
+.support {
+  margin: 32px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.support a { color: var(--teal); }
+
 .sample { color: var(--ink); font-size: 14px; }
 
 .picker { margin-top: 8px; position: relative; }
