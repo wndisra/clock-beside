@@ -45,10 +45,6 @@ function fillLocalLabels() {
 
 function tickClocks() {
   const now = new Date();
-  document.querySelectorAll('[data-local-time]').forEach((node) => {
-    node.textContent = formatTime(now, localZone);
-  });
-
   const parts = new Intl.DateTimeFormat('en-GB', {
     timeZone: localZone,
     hour: 'numeric',

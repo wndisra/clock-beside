@@ -128,25 +128,6 @@ a { color: var(--teal); }
   gap: 14px;
 }
 
-.now {
-  margin: 0;
-  text-align: right;
-  line-height: 1.15;
-}
-
-.now-time {
-  display: block;
-  font-variant-numeric: tabular-nums;
-  font-weight: 650;
-  letter-spacing: -0.03em;
-}
-
-.now-zone {
-  display: block;
-  color: var(--teal);
-  font-size: 12px;
-}
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -502,7 +483,6 @@ code {
   .stage { min-height: 0; }
   .orbit { position: relative; inset: auto; width: 220px; margin: 0 auto 12px; }
   .thread { margin-top: 0; }
-  .now { display: none; }
 }
 
 @media (max-width: 600px) {
