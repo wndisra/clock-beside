@@ -1,4 +1,4 @@
-import { startTimeHere } from '../lib/start';
+import { startClockBeside } from '../lib/start';
 import { DEFAULT_SETTINGS, normalizeSettings, type Settings } from '../lib/settings';
 
 export default defineContentScript({
@@ -12,9 +12,9 @@ export default defineContentScript({
   runAt: 'document_idle',
   noScriptStartedPostMessage: true,
   main() {
-    if (document.querySelector('meta[name="timehere-demo"]')) return;
+    if (document.querySelector('meta[name="clockbeside-demo"]')) return;
     let settings: Settings = { ...DEFAULT_SETTINGS };
-    const ui = startTimeHere(() => settings);
+    const ui = startClockBeside(() => settings);
 
     const apply = (value: unknown) => {
       settings = normalizeSettings(value);

@@ -1,8 +1,8 @@
-# TimeHere
+# ClockBeside
 
-![TimeHere: highlight a time and see it on your clock](docs/timehere-hero.jpg)
+![ClockBeside: highlight a time and see it on your clock](docs/clockbeside-hero.jpg)
 
-TimeHere is a browser extension for people comparing times across zones. Select a datetime on a page, such as `Dec 14, 2026, 3:00 PM EST` or `2026-12-14T08:00:00Z`, and a small card shows that moment in your computer’s timezone. A span such as `Dec 1, 02:00-02:45p.m. EST` converts both ends, and a month-day with no year uses the current year in the source zone. Copy the line from the card when you want to use it somewhere else.
+ClockBeside is a browser extension for people comparing times across zones. Select a datetime on a page, such as `Dec 14, 2026, 3:00 PM EST` or `2026-12-14T08:00:00Z`, and a small card shows that moment in your computer’s timezone. A span such as `Dec 1, 02:00-02:45p.m. EST` converts both ends, and a month-day with no year uses the current year in the source zone. Copy the line from the card when you want to use it somewhere else.
 
 A time with no zone, such as `3:00 PM`, stays quiet unless you opt in and name the zone it should be read as. `EST` stays UTC−5 even in July. `CST` is labeled as US Central, `IST` as India, and `BST` as Britain.
 
@@ -30,7 +30,7 @@ The toolbar icon shows the clock in use. Options can pin a different zone, assum
 
 ## Support
 
-TimeHere is free. If it helps you, you can support the work on [SociaBuzz](https://sociabuzz.com/wndisra/support) or [GitHub Sponsors](https://github.com/sponsors/wndisra).
+ClockBeside is free. If it helps you, you can support the work on [SociaBuzz](https://sociabuzz.com/wndisra/support) or [GitHub Sponsors](https://github.com/sponsors/wndisra).
 
 ## Limits
 

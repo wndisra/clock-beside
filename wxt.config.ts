@@ -3,11 +3,11 @@ import { defineConfig } from 'wxt';
 export default defineConfig({
   manifestVersion: 3,
   manifest: {
-    name: 'TimeHere',
+    name: 'ClockBeside',
     description: 'Highlight a time. See it on your clock.',
     permissions: ['storage'],
     action: {
-      default_title: 'TimeHere',
+      default_title: 'ClockBeside',
       theme_icons: [
         { light: 'icon/ink-16.png', dark: 'icon/paper-16.png', size: 16 },
         { light: 'icon/ink-32.png', dark: 'icon/paper-32.png', size: 32 },
@@ -18,7 +18,7 @@ export default defineConfig({
     },
     browser_specific_settings: {
       gecko: {
-        id: 'timehere@timehere.extension',
+        id: 'clockbeside@clockbeside.extension',
         strict_min_version: '128.0',
         data_collection_permissions: {
           required: ['none'],

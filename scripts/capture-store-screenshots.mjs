@@ -13,7 +13,7 @@ const height = 800;
 
 mkdirSync(outDir, { recursive: true });
 
-const userDataDir = join(tmpdir(), `timehere-store-shots-${Date.now()}`);
+const userDataDir = join(tmpdir(), `clockbeside-store-shots-${Date.now()}`);
 const chrome = spawn(
   chromePath,
   [
@@ -192,7 +192,7 @@ async function waitForCard(page) {
     }
     await delay(100);
   }
-  throw new Error('TimeHere card did not appear');
+  throw new Error('ClockBeside card did not appear');
 }
 
 async function saveShot(page, name) {

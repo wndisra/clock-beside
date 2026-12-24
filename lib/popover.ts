@@ -136,7 +136,7 @@ export function createPopover(doc: Document): Popover {
   card.className = 'card';
   card.setAttribute('role', 'dialog');
   card.setAttribute('aria-modal', 'false');
-  card.setAttribute('aria-label', 'Time here');
+  card.setAttribute('aria-label', 'ClockBeside');
 
   const caret = doc.createElement('div');
   caret.className = 'caret';

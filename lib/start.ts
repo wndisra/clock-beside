@@ -3,7 +3,7 @@ import { parseDateTime } from './parse-datetime';
 import { createPopover } from './popover';
 import { resolveTargetZone, type Settings } from './settings';
 
-export function startTimeHere(getSettings: () => Settings): { refresh(): void } {
+export function startClockBeside(getSettings: () => Settings): { refresh(): void } {
   if (!document.documentElement) return { refresh() {} };
   const pop = createPopover(document);
   let dragging = false;

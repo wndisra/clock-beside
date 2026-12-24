@@ -1,4 +1,4 @@
-import { startTimeHere } from '../lib/start';
+import { startClockBeside } from '../lib/start';
 import { DEFAULT_SETTINGS } from '../lib/settings';
 
-startTimeHere(() => ({ ...DEFAULT_SETTINGS }));
+startClockBeside(() => ({ ...DEFAULT_SETTINGS }));
