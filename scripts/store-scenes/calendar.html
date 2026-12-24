@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Week of Dec 28 — Northline Calendar</title>
+    <link rel="stylesheet" href="./chrome.css" />
+    <style>
+      .page { display: grid; grid-template-columns: 208px minmax(0, 1fr) 332px; background: #fff; }
+      .side { padding: 16px 14px; border-right: 1px solid #e6e8eb; background: #f8fafc; }
+      .brand { margin: 0 4px 16px; font-size: 18px; font-weight: 650; letter-spacing: -0.02em; }
+      .mini { width: 100%; border-collapse: collapse; font-size: 11px; text-align: center; }
+      .mini th { color: #5f6368; font-weight: 600; padding: 4px 0; }
+      .mini td { padding: 4px 0; color: #3c4043; }
+      .mini td.today { background: #1a73e8; color: #fff; border-radius: 50%; }
+      .mini td.mute { color: #b0b5bd; }
+      .cals { margin-top: 18px; display: grid; gap: 8px; font-size: 13px; }
+      .cals label { display: flex; align-items: center; gap: 8px; }
+      .swatch { width: 10px; height: 10px; border-radius: 2px; }
+      .week { display: flex; flex-direction: column; min-width: 0; }
+      .week header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 52px;
+        padding: 0 16px;
+        border-bottom: 1px solid #e6e8eb;
+      }
+      .week h1 { margin: 0; font-size: 20px; font-weight: 500; }
+      .days { display: grid; grid-template-columns: 52px repeat(5, 1fr); border-bottom: 1px solid #e6e8eb; }
+      .days div { padding: 8px 0 10px; text-align: center; font-size: 12px; color: #5f6368; }
+      .days strong { display: block; margin-top: 2px; color: #202124; font-size: 18px; font-weight: 500; }
+      .days .on strong { color: #1a73e8; }
+      .grid {
+        display: grid;
+        grid-template-columns: 52px repeat(5, 1fr);
+        grid-template-rows: repeat(8, 1fr);
+        flex: 1;
+        min-height: 0;
+      }
+      .hour { padding: 4px 6px 0 0; color: #70757a; font-size: 10px; text-align: right; border-top: 1px solid #f1f3f4; }
+      .cell { border-top: 1px solid #f1f3f4; border-left: 1px solid #f1f3f4; position: relative; }
+      .event {
+        position: absolute;
+        left: 4px;
+        right: 4px;
+        padding: 4px 6px;
+        border-radius: 4px;
+        color: #fff;
+        font-size: 11px;
+        line-height: 1.25;
+        overflow: hidden;
+      }
+      .event.teal { background: #0f766e; }
+      .event.blue { background: #1a73e8; }
+      .event.amber { background: #b45309; }
+      .detail { padding: 22px 22px 16px; border-left: 1px solid #e6e8eb; background: #fff; }
+      .kicker { margin: 0; color: #0f766e; font-size: 12px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; }
+      .detail h2 { margin: 8px 0 0; font-size: 22px; font-weight: 550; letter-spacing: -0.02em; }
+      .detail dl { margin: 148px 0 0; display: grid; gap: 12px; }
+      .detail dt { color: #5f6368; font-size: 11px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; }
+      .detail dd { margin: 3px 0 0; font-size: 14px; line-height: 1.45; }
+      .guests { display: flex; gap: 6px; margin-top: 4px; }
+      .guests span {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="browser">
+      <div class="tabs">
+        <div class="lights"><span class="close"></span><span class="min"></span><span class="max"></span></div>
+        <div class="tab">
+          <svg class="fav" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#1a73e8"/><path d="M2.5 5.2 8 8.6l5.5-3.4V12a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V5.2Z" fill="#fff"/></svg>
+          <span class="title">Airport pickup — Northline Mail</span>
+        </div>
+        <div class="tab active">
+          <svg class="fav" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#188038"/><rect x="3" y="4" width="10" height="9" rx="1" fill="#fff"/><path d="M3 7h10" stroke="#188038"/></svg>
+          <span class="title">Week of Dec 28 — Calendar</span>
+        </div>
+        <button class="tab-plus" type="button" aria-hidden="true">+</button>
+      </div>
+      <div class="toolbar">
+        <div class="nav">
+          <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg></span>
+          <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3l5 5-5 5"/></svg></span>
+          <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 8a5 5 0 1 1-1.4-3.5"/><path d="M13 3v3h-3"/></svg></span>
+        </div>
+        <div class="omnibox">
+          <span class="lock"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="7" width="9" height="6.5" rx="1.2"/><path d="M5.5 7V5.4a2.5 2.5 0 0 1 5 0V7"/></svg></span>
+          <span class="url"><span class="host">calendar.northline.example</span><span class="path">/week</span></span>
+        </div>
+        <div class="ext"><img src="../../public/icon/32.png" alt="" /></div>
+        <div class="tool"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="3.5" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="8" cy="12.5" r="1.2"/></svg></div>
+      </div>
+      <div class="page">
+        <aside class="side">
+          <p class="brand">Calendar</p>
+          <table class="mini">
+            <thead><tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr></thead>
+            <tbody>
+              <tr><td class="mute">29</td><td class="mute">30</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+              <tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+              <tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr>
+              <tr><td>20</td><td>21</td><td>22</td><td>23</td><td class="today">24</td><td>25</td><td>26</td></tr>
+              <tr><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td class="mute">1</td><td class="mute">2</td></tr>
+            </tbody>
+          </table>
+          <div class="cals">
+            <label><span class="swatch" style="background:#0f766e"></span> Work</label>
+            <label><span class="swatch" style="background:#1a73e8"></span> Travel</label>
+            <label><span class="swatch" style="background:#b45309"></span> Personal</label>
+          </div>
+        </aside>
+        <section class="week">
+          <header>
+            <h1>December 2026 – January 2027</h1>
+            <span>Week</span>
+          </header>
+          <div class="days">
+            <div></div>
+            <div>Mon<strong>28</strong></div>
+            <div class="on">Tue<strong>29</strong></div>
+            <div>Wed<strong>30</strong></div>
+            <div>Thu<strong>31</strong></div>
+            <div>Fri<strong>1</strong></div>
+          </div>
+          <div class="grid">
+            <div class="hour">9 AM</div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+            <div class="hour">10 AM</div><div class="cell"><div class="event blue" style="top:6px;height:42px">Standup<br />10:00</div></div><div class="cell"></div><div class="cell"><div class="event blue" style="top:6px;height:42px">Standup<br />10:00</div></div><div class="cell"></div><div class="cell"></div>
+            <div class="hour">11 AM</div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"><div class="event amber" style="top:8px;height:50px">Year-end wrap<br />11:00</div></div><div class="cell"></div>
+            <div class="hour">12 PM</div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+            <div class="hour">1 PM</div><div class="cell"><div class="event teal" style="top:10px;height:64px">Launch notes<br />1:00 – 2:00</div></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"><div class="event teal" style="top:8px;height:48px">Retro<br />1:00</div></div>
+            <div class="hour">2 PM</div><div class="cell"></div><div class="cell"><div class="event teal" style="top:4px;height:52px">Design hold<br />2:00</div></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+            <div class="hour">3 PM</div><div class="cell"></div><div class="cell"></div><div class="cell"><div class="event blue" style="top:8px;height:70px">Airport pickup<br />3:00</div></div><div class="cell"></div><div class="cell"></div>
+            <div class="hour">4 PM</div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+          </div>
+        </section>
+        <aside class="detail">
+          <p class="kicker">Work · Hold</p>
+          <h2>Design review</h2>
+          <dl>
+            <div>
+              <dd>The hold is Dec 29, 02:00-02:45p.m. EST.</dd>
+            </div>
+            <div>
+              <dt>Where</dt>
+              <dd>Studio B · video link in the invite</dd>
+            </div>
+            <div>
+              <dt>Guests</dt>
+              <dd>
+                <div class="guests">
+                  <span style="background:#0f766e">JH</span>
+                  <span style="background:#1a73e8">MC</span>
+                  <span style="background:#b45309">SP</span>
+                </div>
+              </dd>
+            </div>
+            <div>
+              <dt>Notes</dt>
+              <dd>Keep the first pass to 45 minutes. Jordan will bring the latest frames.</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </body>
+</html>
