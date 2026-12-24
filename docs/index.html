@@ -9,8 +9,21 @@
       name="description"
       content="ClockBeside is a browser extension that converts a highlighted date and time into your clock. Free, private, and instant."
     />
-    <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1c1917" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#faf8f5" />
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('clockbeside-theme');
+          const theme = stored === 'light' || stored === 'dark'
+            ? stored
+            : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#1c1917' : '#faf8f5');
+        } catch {}
+      })();
+    </script>
     <meta property="og:title" content="ClockBeside" />
     <meta property="og:description" content="Highlight a time. See it on your clock." />
     <meta property="og:image" content="https://wndisra.github.io/clock-beside/clockbeside-hero.jpg" />
@@ -46,6 +59,15 @@
           <a href="#privacy">Privacy</a>
         </nav>
         <div class="top-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15.5 4.5A7.5 7.5 0 1 0 19.5 15 6 6 0 0 1 15.5 4.5Z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 3v1.6M12 19.4V21M4.9 4.9l1.1 1.1M18 18l1.1 1.1M3 12h1.6M19.4 12H21M4.9 19.1 6 18M18 6l1.1-1.1" />
+            </svg>
+          </button>
           <a class="btn btn-small" href="https://github.com/wndisra/clock-beside">GitHub</a>
         </div>
       </div>
@@ -293,6 +315,7 @@
       </div>
     </footer>
 
+    <script src="./theme.js" defer></script>
     <script src="./clockbeside.js" defer></script>
     <script src="./site.js" defer></script>
   </body>

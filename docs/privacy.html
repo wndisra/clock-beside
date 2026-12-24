@@ -5,8 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ClockBeside Privacy Policy</title>
     <meta name="description" content="How ClockBeside reads highlighted text, what it stores, and what it does not do." />
-    <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1c1917" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#faf8f5" />
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('clockbeside-theme');
+          const theme = stored === 'light' || stored === 'dark'
+            ? stored
+            : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#1c1917' : '#faf8f5');
+        } catch {}
+      })();
+    </script>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="./icon/32.png" sizes="32x32" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,6 +42,15 @@
           ClockBeside
         </a>
         <div class="top-actions" style="margin-left:auto">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15.5 4.5A7.5 7.5 0 1 0 19.5 15 6 6 0 0 1 15.5 4.5Z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 3v1.6M12 19.4V21M4.9 4.9l1.1 1.1M18 18l1.1 1.1M3 12h1.6M19.4 12H21M4.9 19.1 6 18M18 6l1.1-1.1" />
+            </svg>
+          </button>
           <a class="btn btn-small btn-ghost" href="./">Home</a>
         </div>
       </div>
@@ -99,5 +121,6 @@
         Questions about this policy: <a href="mailto:wandaisra@gmail.com">wandaisra@gmail.com</a>
       </p>
     </main>
+    <script src="./theme.js" defer></script>
   </body>
 </html>

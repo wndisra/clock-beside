@@ -23,6 +23,7 @@ const STYLE = `
   --teal: #0f766e;
   --border: #e7e5e4;
   --shift: 4px;
+  color-scheme: inherit;
   box-sizing: border-box;
   min-width: 220px;
   max-width: 320px;
@@ -45,8 +46,15 @@ const STYLE = `
 }
 .card[data-side="above"] { --shift: -4px; }
 .card[data-side="below"] { --shift: 4px; }
+.card[data-theme="dark"] {
+  --paper: #1c1917;
+  --ink: #faf8f5;
+  --muted: #a8a29e;
+  --teal: #5eead4;
+  --border: rgba(255, 255, 255, 0.08);
+}
 @media (prefers-color-scheme: dark) {
-  .card {
+  .card:not([data-theme="light"]) {
     --paper: #1c1917;
     --ink: #faf8f5;
     --muted: #a8a29e;
@@ -179,6 +187,15 @@ export function createPopover(doc: Document): Popover {
   let copyText = '';
   let copiedTimer = 0;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const syncTheme = () => {
+    card.dataset.theme = pageTheme(doc);
+  };
+  syncTheme();
+  new MutationObserver(syncTheme).observe(doc.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme', 'style', 'class'],
+  });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme);
 
   copy.addEventListener('click', () => {
     if (!copyText) return;
@@ -207,6 +224,7 @@ export function createPopover(doc: Document): Popover {
   });
 
   const show = (model: CardModel, rect: DOMRect) => {
+    syncTheme();
     const wasOpen = !host.hidden;
     copyText = model.copyText;
     time.textContent = model.time;
@@ -249,6 +267,12 @@ export function createPopover(doc: Document): Popover {
     isOpen: () => !host.hidden,
     containsFocus: () => shadow.activeElement != null,
   };
+}
+
+function pageTheme(doc: Document): 'light' | 'dark' {
+  const scheme = getComputedStyle(doc.documentElement).colorScheme.trim();
+  if (scheme === 'light' || scheme === 'dark') return scheme;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
 function icon(doc: Document, kind: 'copy' | 'check'): SVGElement {
