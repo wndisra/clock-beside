@@ -21,8 +21,8 @@ Open [http://127.0.0.1:4731/preview.html](http://127.0.0.1:4731/preview.html) an
 npm run build
 ```
 
-- Chrome, Edge, Brave, or Opera: load `output/chrome-mv3` as an unpacked extension.
-- Firefox: load `output/firefox-mv3` as a temporary add-on.
+- Chrome, Edge, Brave, or Opera: load `.output/chrome-mv3` as an unpacked extension.
+- Firefox: load `.output/firefox-mv3` as a temporary add-on.
 
 The toolbar icon shows the clock in use. Options can pin a different zone, assume a zone for times that don’t name one, and switch the clock between 12-hour, 24-hour, and the computer’s own preference.
 
