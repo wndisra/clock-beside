@@ -12,6 +12,7 @@
     "build:chrome": "wxt build -b chrome --mv3",
     "build:firefox": "wxt build -b firefox --mv3",
     "demo": "vite --config demo/vite.config.ts",
+    "pages": "vite build --config scripts/vite.pages.ts",
     "test": "vitest run",
     "compile": "tsc --noEmit",
     "postinstall": "wxt prepare"
