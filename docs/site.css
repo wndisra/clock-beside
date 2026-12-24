@@ -292,7 +292,7 @@ h1 em {
   .thread { background: color-mix(in srgb, var(--paper-2) 92%, black); }
 }
 
-.who, .lead-note, .clocks-label, .hint {
+.who, .lead-note, .hint {
   margin: 0;
   color: var(--muted);
   font-size: 13px;
@@ -342,46 +342,6 @@ h1 em {
 .preview-zone { color: var(--teal); }
 .preview-source { color: var(--muted); }
 .preview-card hr { margin: 8px 0; border: 0; border-top: 1px solid var(--border); }
-
-.clocks {
-  padding: 8px 0 24px;
-}
-
-.clock-row {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 10px;
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.clock-row li {
-  padding: 14px 12px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--paper) 80%, transparent);
-}
-
-.clock-row .city {
-  display: block;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.clock-row .time {
-  display: block;
-  margin-top: 4px;
-  font-size: 20px;
-  font-weight: 650;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-
-.clock-row li.is-local {
-  border-color: var(--teal);
-  box-shadow: inset 0 0 0 1px var(--teal);
-}
 
 .section { padding: 72px 0 8px; }
 
@@ -465,41 +425,13 @@ section[id] { scroll-margin-top: 88px; }
   color: var(--muted);
 }
 
-.formats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.chip {
-  padding: 10px 14px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.chip:hover, .chip:focus-visible {
-  border-color: var(--teal);
-  background: var(--select);
-}
-
-.chip-out {
-  display: inline-block;
-  margin: 18px 0 0;
-  padding: 8px 10px;
-  border-radius: 8px;
-  background: var(--select);
-  font-size: 18px;
-}
-
 .notes, .install-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
+}
+
+.install-grid {
   margin-top: 28px;
 }
 
@@ -570,14 +502,12 @@ code {
   .stage { min-height: 0; }
   .orbit { position: relative; inset: auto; width: 220px; margin: 0 auto 12px; }
   .thread { margin-top: 0; }
-  .clock-row { grid-template-columns: repeat(3, 1fr); }
   .now { display: none; }
 }
 
 @media (max-width: 600px) {
   .wrap, .legal { width: min(1120px, calc(100% - 28px)); }
   .top-inner { gap: 12px; }
-  .clock-row { grid-template-columns: repeat(2, 1fr); }
   .thread > p:not(.who):not(.lead-note),
   .thread article > p:last-child { font-size: 18px; }
   .thread { padding-bottom: 22px; }

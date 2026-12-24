@@ -13,6 +13,7 @@ export default defineContentScript({
   noScriptStartedPostMessage: true,
   main() {
     if (document.querySelector('meta[name="clockbeside-demo"]')) return;
+    if (document.documentElement.hasAttribute('data-clockbeside')) return;
     let settings: Settings = { ...DEFAULT_SETTINGS };
     const ui = startClockBeside(() => settings);
 

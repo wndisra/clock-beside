@@ -214,6 +214,7 @@ export function createPopover(doc: Document): Popover {
     zone.textContent = model.zoneLine;
     source.textContent = model.sourceLine;
     host.hidden = false;
+    host.style.display = 'block';
     const width = card.offsetWidth;
     const height = card.offsetHeight;
     const viewW = window.innerWidth;
@@ -242,6 +243,7 @@ export function createPopover(doc: Document): Popover {
     show,
     hide() {
       host.hidden = true;
+      host.style.display = 'none';
       card.classList.remove('is-in');
     },
     isOpen: () => !host.hidden,

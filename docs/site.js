@@ -1,12 +1,3 @@
-const ZONES = [
-  { id: 'Pacific/Honolulu', label: 'Honolulu' },
-  { id: 'America/Los_Angeles', label: 'Los Angeles' },
-  { id: 'America/New_York', label: 'New York' },
-  { id: 'Europe/London', label: 'London' },
-  { id: 'Asia/Jakarta', label: 'Jakarta' },
-  { id: 'Asia/Tokyo', label: 'Tokyo' },
-];
-
 const HERO_INSTANT = new Date('2026-12-14T20:00:00.000Z');
 
 const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
@@ -71,21 +62,6 @@ function tickClocks() {
   setHand('hour', (hour % 12) * 30 + minute * 0.5);
   setHand('minute', minute * 6 + second * 0.1);
   setHand('second', second * 6);
-
-  const row = document.querySelector('[data-world-clocks]');
-  if (row && row.childElementCount === 0) {
-    for (const zone of ZONES) {
-      const item = document.createElement('li');
-      item.dataset.zone = zone.id;
-      item.innerHTML = `<span class="city">${zone.label}</span><span class="time"></span>`;
-      row.append(item);
-    }
-  }
-  row?.querySelectorAll('li').forEach((item) => {
-    const time = item.querySelector('.time');
-    if (time) time.textContent = formatTime(now, item.dataset.zone);
-    item.classList.toggle('is-local', item.dataset.zone === localZone);
-  });
 }
 
 function setHand(name, degrees) {
@@ -138,16 +114,6 @@ function bindSelections() {
       const id = button.getAttribute('data-select');
       const target = id ? document.getElementById(id) : null;
       if (target) selectNode(target);
-    });
-  });
-
-  const chipTarget = document.getElementById('chip-target');
-  document.querySelectorAll('[data-chip]').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      if (!chipTarget) return;
-      chipTarget.hidden = false;
-      chipTarget.textContent = chip.getAttribute('data-chip') || '';
-      selectNode(chipTarget);
     });
   });
 }

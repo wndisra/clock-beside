@@ -3,15 +3,24 @@ import { parseDateTime } from './parse-datetime';
 import { createPopover } from './popover';
 import { resolveTargetZone, type Settings } from './settings';
 
+const STARTED = 'data-clockbeside';
+
+let current: { refresh(): void } | undefined;
+
 export function startClockBeside(getSettings: () => Settings): { refresh(): void } {
   if (!document.documentElement) return { refresh() {} };
+  if (current) return current;
+  if (document.documentElement.hasAttribute(STARTED)) return { refresh() {} };
+  document.documentElement.setAttribute(STARTED, '');
   const pop = createPopover(document);
   let dragging = false;
+  let shownText = '';
 
   const render = () => {
     try {
       const found = readSelection();
       if (!found) {
+        shownText = '';
         if (!pop.containsFocus()) pop.hide();
         return;
       }
@@ -21,12 +30,15 @@ export function startClockBeside(getSettings: () => Settings): { refresh(): void
         assumeZone: settings.zonelessMode === 'assume' ? settings.assumeZone : null,
       });
       if (!parsed) {
+        shownText = '';
         if (!pop.containsFocus()) pop.hide();
         return;
       }
       const model = toCard(parsed, resolveTargetZone(settings), settings.clock, navigator.language || 'en');
+      shownText = found.text;
       pop.show(model, found.rect);
     } catch {
+      shownText = '';
       pop.hide();
     }
   };
@@ -62,14 +74,19 @@ export function startClockBeside(getSettings: () => Settings): { refresh(): void
 
   document.addEventListener('selectionchange', () => {
     if (dragging) return;
-    if (readSelection()) return;
+    const found = readSelection();
+    if (found) {
+      if (found.text !== shownText) render();
+      return;
+    }
     if (!pop.isOpen() || pop.containsFocus()) return;
     requestAnimationFrame(() => {
       if (!pop.containsFocus() && !readSelection()) pop.hide();
     });
   });
 
-  return { refresh: render };
+  current = { refresh: render };
+  return current;
 }
 
 function readSelection(): { text: string; rect: DOMRect } | null {
