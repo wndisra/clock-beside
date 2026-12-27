@@ -79,19 +79,6 @@ img, svg { display: block; }
 
 a { color: var(--teal); }
 
-.skip {
-  position: absolute;
-  left: 12px;
-  top: -40px;
-  z-index: 20;
-  padding: 8px 12px;
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: 8px;
-}
-
-.skip:focus { top: 12px; }
-
 .wrap {
   width: min(1120px, calc(100% - 40px));
   margin: 0 auto;
