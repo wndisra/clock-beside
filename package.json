@@ -2,7 +2,7 @@
   "name": "clockbeside",
   "version": "0.1.0",
   "private": true,
-  "description": "Highlight a time. See it on your clock.",
+  "description": "Highlight a time on any page and see it on your clock. Converts EST, UTC, ISO dates, and time spans.",
   "license": "MIT",
   "type": "module",
   "scripts": {

@@ -3,8 +3,9 @@ import { defineConfig } from 'wxt';
 export default defineConfig({
   manifestVersion: 3,
   manifest: {
-    name: 'ClockBeside',
-    description: 'Highlight a time. See it on your clock.',
+    name: 'ClockBeside - Time Zone Converter',
+    description:
+      'Highlight a time on any page and see it on your clock. Converts EST, UTC, ISO dates, and time spans.',
     permissions: ['storage'],
     action: {
       default_title: 'ClockBeside',
