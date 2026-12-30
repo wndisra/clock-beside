@@ -17,7 +17,7 @@ Open [http://127.0.0.1:4731/preview.html](http://127.0.0.1:4731/preview.html) an
 
 ## Install the extension
 
-Install ClockBeside from the [Chrome Web Store](https://chromewebstore.google.com/detail/kjfcbmfigdbjlalknahnhppkhakjickb?utm_source=item-share-cb).
+Install ClockBeside from the [Chrome Web Store](https://chromewebstore.google.com/detail/kjfcbmfigdbjlalknahnhppkhakjickb?utm_source=item-share-cb) or [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/clockbeside).
 
 To load a local build:
 
