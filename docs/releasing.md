@@ -64,10 +64,12 @@ The remote for this repo is named `github`.
 
 **Missing zip.** The job fails if Chrome, Firefox, or sources zip is absent after `npm run zip:all`.
 
-**Pending Chrome review.** A second submit fails while Chrome is still reviewing the previous version. Wait for that review, or cancel it in the dashboard, then rerun. The workflow does not cancel a pending review on its own.
+**Pending Chrome review.** A second submit of a different version fails while Chrome is still reviewing the previous one. Wait for that review, or cancel it in the dashboard, then rerun. The workflow does not cancel a pending review on its own. If Chrome is already reviewing the version in `package.json`, the retry skips Chrome and continues.
 
 **Chrome auth errors.** Confirm the service account email is linked in Publisher settings, the Chrome Web Store API is enabled on the key’s Google Cloud project, 2-Step Verification is on, and `CHROME_PUBLISHER_ID` matches the dashboard.
 
-**AMO validation errors.** Firefox rejects a reused version, a missing sources zip, or a sources archive that cannot rebuild the add-on. See [SOURCE_CODE_REVIEW.md](../SOURCE_CODE_REVIEW.md) for the rebuild commands.
+**AMO validation errors.** Firefox rejects a missing sources zip, or a sources archive that cannot rebuild the add-on. See [SOURCE_CODE_REVIEW.md](../SOURCE_CODE_REVIEW.md) for the rebuild commands.
 
-**Version already published.** Stores reject a version that is not newer than the live listing. Bump `package.json` and tag again.
+**Retry after a partial publish.** If Chrome or Firefox already has the version in `package.json`, a rerun skips that store and still attaches the zips to the GitHub Release. Use this when one store succeeded and the other failed, or when the GitHub Release exists without assets.
+
+**Version already published.** Stores reject a version that is not newer than the live listing, unless that exact version is already on the store. For a new release, bump `package.json` and tag again.

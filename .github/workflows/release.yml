@@ -85,26 +85,24 @@ jobs:
           FIREFOX_EXTENSION_ID: clockbeside@clockbeside.extension
           FIREFOX_JWT_ISSUER: ${{ secrets.FIREFOX_JWT_ISSUER }}
           FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}
-        run: |
-          VERSION=$(node -p "require('./package.json').version")
-          if [[ "${CHROME_SERVICE_ACCOUNT_PRIVATE_KEY}" != *$'\n'* ]]; then
-            CHROME_SERVICE_ACCOUNT_PRIVATE_KEY="${CHROME_SERVICE_ACCOUNT_PRIVATE_KEY//\\n/$'\n'}"
-            export CHROME_SERVICE_ACCOUNT_PRIVATE_KEY
-          fi
-          npx wxt submit \
-            --chrome-zip ".output/clockbeside-${VERSION}-chrome.zip" \
-            --firefox-zip ".output/clockbeside-${VERSION}-firefox.zip" \
-            --firefox-sources-zip ".output/clockbeside-${VERSION}-sources.zip"
+        run: node scripts/submit-stores.mjs
 
       - name: Create GitHub Release
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry_run == false)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION=$(node -p "require('./package.json').version")
-          gh release create "${GITHUB_REF_NAME}" \
-            --title "${GITHUB_REF_NAME}" \
-            --generate-notes \
-            ".output/clockbeside-${VERSION}-chrome.zip" \
-            ".output/clockbeside-${VERSION}-firefox.zip" \
+          ASSETS=(
+            ".output/clockbeside-${VERSION}-chrome.zip"
+            ".output/clockbeside-${VERSION}-firefox.zip"
             ".output/clockbeside-${VERSION}-sources.zip"
+          )
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" "${ASSETS[@]}" --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" \
+              --title "${GITHUB_REF_NAME}" \
+              --generate-notes \
+              "${ASSETS[@]}"
+          fi
