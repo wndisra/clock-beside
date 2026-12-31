@@ -32,6 +32,12 @@ The toolbar icon shows the clock in use. Options can pin a different zone, assum
 
 `demo/index.html` is the same thread without the preview script, so the installed extension can run on it.
 
+## Releasing
+
+Store updates go out from a version tag. Bump `"version"` in `package.json` and `package-lock.json`, commit to `main`, tag that commit `vX.Y.Z`, and push the tag. GitHub Actions then zips the extension and submits Chrome Web Store and Firefox Add-ons.
+
+Credential setup, required secrets, and failure cases are in [docs/releasing.md](docs/releasing.md). Firefox reviewers rebuild from [SOURCE_CODE_REVIEW.md](SOURCE_CODE_REVIEW.md).
+
 ## Support
 
 ClockBeside is free. If it helps you, you can support the work on [SociaBuzz](https://sociabuzz.com/wndisra/support) or [GitHub Sponsors](https://github.com/sponsors/wndisra).

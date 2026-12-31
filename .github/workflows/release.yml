@@ -1,0 +1,110 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Check store credentials without uploading
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: store-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Require a version tag
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          if [[ ! "${GITHUB_REF_NAME}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "workflow_dispatch must run on a vX.Y.Z tag, got ${GITHUB_REF_NAME}"
+            exit 1
+          fi
+
+      - name: Assert tag matches package.json
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [[ "${GITHUB_REF_NAME}" != "v${VERSION}" ]]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match package.json version ${VERSION}"
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Typecheck
+        run: npm run compile
+
+      - name: Zip extensions
+        run: npm run zip:all
+
+      - name: Check zip artifacts
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          for artifact in \
+            ".output/clockbeside-${VERSION}-chrome.zip" \
+            ".output/clockbeside-${VERSION}-firefox.zip" \
+            ".output/clockbeside-${VERSION}-sources.zip"
+          do
+            if [[ ! -f "${artifact}" ]]; then
+              echo "Missing ${artifact}"
+              exit 1
+            fi
+          done
+
+      - name: Submit to stores
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          CHROME_API_VERSION: v2
+          CHROME_EXTENSION_ID: kjfcbmfigdbjlalknahnhppkhakjickb
+          CHROME_PUBLISHER_ID: ${{ secrets.CHROME_PUBLISHER_ID }}
+          CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL: ${{ secrets.CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL }}
+          CHROME_SERVICE_ACCOUNT_PRIVATE_KEY: ${{ secrets.CHROME_SERVICE_ACCOUNT_PRIVATE_KEY }}
+          CHROME_PUBLISH_TYPE: DEFAULT_PUBLISH
+          CHROME_DEPLOY_PERCENTAGE: '100'
+          FIREFOX_CHANNEL: listed
+          FIREFOX_EXTENSION_ID: clockbeside@clockbeside.extension
+          FIREFOX_JWT_ISSUER: ${{ secrets.FIREFOX_JWT_ISSUER }}
+          FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [[ "${CHROME_SERVICE_ACCOUNT_PRIVATE_KEY}" != *$'\n'* ]]; then
+            CHROME_SERVICE_ACCOUNT_PRIVATE_KEY="${CHROME_SERVICE_ACCOUNT_PRIVATE_KEY//\\n/$'\n'}"
+            export CHROME_SERVICE_ACCOUNT_PRIVATE_KEY
+          fi
+          npx wxt submit \
+            --chrome-zip ".output/clockbeside-${VERSION}-chrome.zip" \
+            --firefox-zip ".output/clockbeside-${VERSION}-firefox.zip" \
+            --firefox-sources-zip ".output/clockbeside-${VERSION}-sources.zip"
+
+      - name: Create GitHub Release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "${GITHUB_REF_NAME}" \
+            --generate-notes \
+            ".output/clockbeside-${VERSION}-chrome.zip" \
+            ".output/clockbeside-${VERSION}-firefox.zip" \
+            ".output/clockbeside-${VERSION}-sources.zip"
